@@ -13,7 +13,7 @@ resource "aws_iam_service_linked_role" "AWSServiceRoleForECS" {
 }
 
 resource "aws_ecs_cluster" "ecs_cluster" {
-  name = local.ecs.cluster_name
+  name       = local.ecs.cluster_name
   depends_on = [aws_iam_service_linked_role.AWSServiceRoleForECS]
 }
 
@@ -116,9 +116,9 @@ data "aws_iam_policy_document" "task_execution_policy" {
     actions = ["secretsmanager:GetSecretValue"]
     resources = [
       aws_secretsmanager_secret.bag_api_key_secret.arn,
-      aws_secretsmanager_secret.mcpo_api_key_secret.arn,
-      aws_secretsmanager_secret.gitlab_token_secret.arn,
-      aws_secretsmanager_secret.linear_token_secret.arn
+      aws_secretsmanager_secret.mcpo_api_key_secret.arn
+      # aws_secretsmanager_secret.gitlab_token_secret.arn,
+      # aws_secretsmanager_secret.linear_token_secret.arn
     ]
   }
 
@@ -441,15 +441,15 @@ resource "aws_ecs_task_definition" "task_definition_mcpo" {
         {
           name      = "API_KEY"
           valueFrom = aws_secretsmanager_secret.mcpo_api_key_secret.arn
-        },
-        {
-          name      = "GITLAB_PERSONAL_ACCESS_TOKEN"
-          valueFrom = aws_secretsmanager_secret.gitlab_token_secret.arn
-        },
-        {
-          name      = "LINEAR_API_KEY"
-          valueFrom = aws_secretsmanager_secret.linear_token_secret.arn
         }
+        # {
+        #   name      = "GITLAB_PERSONAL_ACCESS_TOKEN"
+        #   valueFrom = aws_secretsmanager_secret.gitlab_token_secret.arn
+        # },
+        # {
+        #   name      = "LINEAR_API_KEY"
+        #   valueFrom = aws_secretsmanager_secret.linear_token_secret.arn
+        # }
       ]
       logConfiguration = {
         logDriver = "awslogs",

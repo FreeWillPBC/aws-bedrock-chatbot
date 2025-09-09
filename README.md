@@ -35,7 +35,9 @@ cd aws-bedrock-chatbot
 
 Once the script is done, you'll get a DNS output. Open it in your browser, register an account, and start chatting with Bedrock LLMs!
 
+⚠️ Note: If service role already exists, terraform might error out. You'll need to import the service role
 ⚠️ Note: If the Open WebUI frontend build fails (due to memory), edit the Dockerfile and replace `RUN npm run build` with `RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build`
+
 
 ![Demonstration](./assets/demo.gif)
 
